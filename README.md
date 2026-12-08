@@ -113,7 +113,7 @@ pip install "widemem-ai[mcp,local]"
 python -m widemem.mcp_server
 ```
 
-Run one widemem process per data path. FAISS loads its index once at startup and rewrites the whole file on save, so two processes on the same path (say Claude Desktop and Cursor, each starting its own MCP server on the default `~/.widemem/data`) overwrite each other's writes. Give each client its own `WIDEMEM_DATA_PATH`, or use a Qdrant server or pgvector for shared access.
+Run one widemem process per data path. FAISS loads its index once at startup and rewrites the whole file on save, so two processes on the same path (say Claude Desktop and Cursor, each starting its own MCP server on the default `~/.widemem/data`) overwrite each other's writes. Give each client its own `WIDEMEM_DATA_PATH`. The MCP and REST servers always use FAISS; for one store shared by several processes, use a Qdrant server or pgvector from the Python API.
 
 Tools exposed: `widemem_add`, `widemem_search`, `widemem_delete`, `widemem_count`, `widemem_pin`, `widemem_export`, `widemem_health`. Setup and environment variables: [docs/mcp.md](https://github.com/remete618/widemem-ai/blob/main/docs/mcp.md).
 
