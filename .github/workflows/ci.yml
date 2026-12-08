@@ -54,7 +54,9 @@ jobs:
   # here because faiss and torch each bundle libomp there, which segfaulted.
   local-stack:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    # GitHub counts time queued for a macOS arm64 runner against this limit;
+    # at 15 a busy queue cancelled the job before any step ran.
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
