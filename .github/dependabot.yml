@@ -5,6 +5,9 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # Raise a floor only when the new release falls outside the range.
+    # Users of the extras keep the widest compatible range.
+    versioning-strategy: increase-if-necessary
     groups:
       python-minor-patch:
         patterns: ["*"]
