@@ -340,3 +340,25 @@ def test_no_retired_superlatives():
 def test_corrections_log_exists_and_is_linked():
     assert (ROOT / "docs/HISTORY.md").exists(), "docs/HISTORY.md corrections log missing"
     assert "docs/HISTORY.md" in read("README.md"), "README no longer links docs/HISTORY.md"
+
+
+def test_mcp_doc_embedding_base_url_matches_the_openai_embedder():
+    embedder = read("widemem/providers/embeddings/openai.py")
+    row = re.search(r"^\| `WIDEMEM_EMBEDDING_BASE_URL` \|.*$", read("docs/mcp.md"), re.M)
+    assert row, "WIDEMEM_EMBEDDING_BASE_URL row missing from docs/mcp.md"
+    if "config.base_url" in embedder:
+        assert "OpenAI and sentence-transformers embedders ignore it" not in row.group(0), (
+            "docs/mcp.md says the OpenAI embedder ignores WIDEMEM_EMBEDDING_BASE_URL, but openai.py passes base_url"
+        )
+        assert "OpenAI" in row.group(0), "docs/mcp.md must say the OpenAI embedder uses WIDEMEM_EMBEDDING_BASE_URL"
+
+
+def test_collection_privacy_note_matches_what_the_extractor_logs():
+    extractor = read("widemem/extraction/llm_extractor.py")
+    sanitize_at = extractor.find("text, _ = sanitize(text)")
+    log_at = extractor.find("self.collector.log(text")
+    assert log_at != -1, "collector.log(text, ...) call not found in llm_extractor.py"
+    logs_sanitized = sanitize_at != -1 and sanitize_at < log_at
+    for rel in ("docs/configuration.md", "docs/guide.md", "CHANGELOG.md"):
+        says_raw = "pre-sanitization" in read(rel)
+        assert says_raw != logs_sanitized, f"{rel} disagrees with llm_extractor.py on whether collected text is sanitized"
