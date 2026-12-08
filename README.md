@@ -113,6 +113,8 @@ pip install "widemem-ai[mcp,local]"
 python -m widemem.mcp_server
 ```
 
+Run one widemem process per data path. FAISS loads its index once at startup and rewrites the whole file on save, so two processes on the same path (say Claude Desktop and Cursor, each starting its own MCP server on the default `~/.widemem/data`) overwrite each other's writes. Give each client its own `WIDEMEM_DATA_PATH`. The MCP and REST servers always use FAISS; for one store shared by several processes, use a Qdrant server or pgvector from the Python API.
+
 Tools exposed: `widemem_add`, `widemem_search`, `widemem_delete`, `widemem_count`, `widemem_pin`, `widemem_export`, `widemem_health`. Setup and environment variables: [docs/mcp.md](https://github.com/remete618/widemem-ai/blob/main/docs/mcp.md).
 
 **LangChain.** `widemem.integrations.langchain.WidememRetriever` is a `BaseRetriever`. Install `[langchain]`; example in `examples/langchain_retriever.py`.
@@ -164,6 +166,8 @@ pytest
 - [Why Context Windows Aren't Memory](https://widemem.ai/blog/context-windows)
 - [Your AI Memory Can't Tell a River Bank from a Savings Account](https://widemem.ai/blog/semantic-ymyl)
 - [Your AI Should Know When It Doesn't Know](https://widemem.ai/blog/uncertainty)
+- [The contradiction problem in AI memory](https://widemem.ai/blog/contradictions)
+- [A memory layer that forgets only what doesn't matter](https://widemem.ai/blog/forgetting)
 - [Whitepaper: How LLMs Handle Memory](https://github.com/remete618/llm-memory-whitepaper)
 
 ## Contact and license
