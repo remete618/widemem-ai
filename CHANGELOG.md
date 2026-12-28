@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **LangChain chat-history adapter** - `widemem.integrations.langchain.WidememMessageHistory` is a real `BaseChatMessageHistory`, so widemem can back `RunnableWithMessageHistory`. Turns are stored verbatim (no fact extraction, no YMYL or decay scoring), scoped by `session_id` as `run_id` plus optional `user_id`/`agent_id`, and round-trip in order with type, id, `additional_kwargs` and tool calls intact. `clear()` removes only that session's turns, never facts sharing the run id. Caller `metadata` now round-trips through `import_json`/`export_json` and `get()`, which the adapter relies on. Install with the `langchain` extra. Example in `examples/langchain_chat_history.py`.
+
 ### Fixed
 
 - **The OpenAI embedder ignored `EmbeddingConfig.base_url`.** `OpenAIEmbedder` built its client from the API key alone, so embeddings always went to `api.openai.com` (or `OPENAI_BASE_URL`) and an OpenAI-compatible embedding gateway could not be used, although the OpenAI LLM provider already honoured `LLMConfig.base_url`. The embedder now passes `base_url` to the SDK when set; unset or empty, the SDK default applies and `OPENAI_BASE_URL` still works.
