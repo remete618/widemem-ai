@@ -33,6 +33,19 @@
 
 Each `Document` carries the memory id, owner, importance, YMYL category, timestamp and both scores in its metadata.
 
+## WidememMessageHistory
+
+`widemem.integrations.langchain.WidememMessageHistory` is a LangChain `BaseChatMessageHistory`. Install with `pip install "widemem-ai[langchain]"`. Example: `examples/langchain_chat_history.py`.
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| `session_id` | `str` | required | The conversation session; stored as the memories' `run_id`. |
+| `memory` | `Optional[WideMemory]` | `None` | The store to use. Without it, a default `WideMemory` is created. |
+| `user_id` | `Optional[str]` | `None` | Scope the session to one user, so users can reuse a session id safely. |
+| `agent_id` | `Optional[str]` | `None` | Scope the session to one agent. |
+
+Turns are stored verbatim, not run through fact extraction, and come back in order with type, id, `additional_kwargs` and tool calls intact. `clear()` removes only that session's turns.
+
 ## AddResult
 
 | Field | Type | Description |

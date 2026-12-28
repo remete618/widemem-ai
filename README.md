@@ -117,7 +117,7 @@ Run one widemem process per data path. FAISS loads its index once at startup and
 
 Tools exposed: `widemem_add`, `widemem_search`, `widemem_delete`, `widemem_count`, `widemem_pin`, `widemem_export`, `widemem_health`. Setup and environment variables: [docs/mcp.md](https://github.com/remete618/widemem-ai/blob/main/docs/mcp.md).
 
-**LangChain.** `widemem.integrations.langchain.WidememRetriever` is a `BaseRetriever`. Install `[langchain]`; example in `examples/langchain_retriever.py`.
+**LangChain.** `widemem.integrations.langchain.WidememRetriever` is a `BaseRetriever` and `WidememMessageHistory` is a `BaseChatMessageHistory` for `RunnableWithMessageHistory`. Install `[langchain]`; examples in `examples/langchain_retriever.py` and `examples/langchain_chat_history.py`.
 
 **REST server.** `pip install "widemem-ai[server,local]"`, then `python -m widemem.server`. It refuses to start when `WIDEMEM_HOST` is non-local and `WIDEMEM_API_KEY` is unset. The check reads `WIDEMEM_HOST`, not the bind address, so set it even when you launch uvicorn yourself. In Docker, the image talks to Ollama for both the LLM and embeddings; point them at Ollama on the host with `WIDEMEM_LLM_BASE_URL` and `WIDEMEM_EMBEDDING_BASE_URL` (`http://host.docker.internal:11434`). (Linux Docker Engine: also pass `--add-host=host.docker.internal:host-gateway`)
 
@@ -145,7 +145,6 @@ widemem is developer infrastructure, provided under Apache 2.0 as is. It is not 
 Open issues; vote with reactions:
 
 - [#21 Source-message provenance](https://github.com/remete618/widemem-ai/issues/21): link each fact in the history log to the message that produced it
-- [#22 LangChain `BaseChatMessageHistory` adapter](https://github.com/remete618/widemem-ai/issues/22)
 - [#24 LangGraph `BaseStore` adapter](https://github.com/remete618/widemem-ai/issues/24)
 
 Managed hosting is available on request: [hello@widemem.ai](mailto:hello@widemem.ai).

@@ -549,6 +549,9 @@ class WideMemory:
             "content_hash": metadata.get("content_hash", ""),
             "ymyl_category": metadata.get("ymyl_category"),
             "entities": metadata.get("entities") or [],
+            "metadata": metadata.get("metadata")
+            if isinstance(metadata.get("metadata"), dict)
+            else {},
         }
         for ts_field in ("created_at", "updated_at", "event_time"):
             ts_str = metadata.get(ts_field)
@@ -735,6 +738,11 @@ class WideMemory:
                 metadata["event_time"] = item["event_time"]
             if item.get("entities"):
                 metadata["entities"] = item["entities"]
+            # Caller metadata round-trips through export/import. Written
+            # conditionally, like ymyl_category above, so rows without any
+            # keep their existing shape.
+            if isinstance(item.get("metadata"), dict) and item["metadata"]:
+                metadata["metadata"] = item["metadata"]
             seen_ids.add(memory.id)
             pending.append((memory.id, metadata))
             contents.append(content)

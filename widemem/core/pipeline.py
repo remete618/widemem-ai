@@ -363,4 +363,6 @@ class MemoryPipeline:
             meta["event_time"] = memory.event_time.isoformat()
         if memory.entities:
             meta["entities"] = memory.entities
+        if memory.metadata:
+            meta["metadata"] = memory.metadata
         return meta
